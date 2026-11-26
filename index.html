@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🎮Jogo da Forca🎮</h1>
+    <p>⏱️Acerte o nome do objeto antes que suas vidas acabem.</p>
+
+
+<div class="caixa-principal">
+
+    <!-- VIDAS DO JOGADOR -->
+
+    <div class="vidas" id="vidas">
+        ❤️ ❤️ ❤️ ❤️ ❤️ ❤️
+    </div>
+
+
+    <div class="conteudo-jogo">
+
+        <!-- LADO ESQUERDO: FORCA E PALAVRA -->
+
+        <div class="lado-esquerdo">
+
+            <div class="forca">
+
+                <div class="base"></div>
+                <div class="poste"></div>
+                <div class="topo"></div>
+                <div class="diagonal"></div>
+                <div class="corda"></div>
+
+                <div class="parte cabeca"></div>
+                <div class="parte corpo"></div>
+                <div class="parte braco-esquerdo"></div>
+                <div class="parte braco-direito"></div>
+                <div class="parte perna-esquerda"></div>
+                <div class="parte perna-direita"></div>
+
+            </div>
+
+            <h2>Qual é o nome do objeto?</h2>
+
+            <div class="palavra" id="palavra"></div>
+
+        </div>
+
+
+        <!-- LADO DIREITO: ALFABETO -->
+
+        <div class="lado-direito">
+
+            <h2>Escolha uma letra:</h2>
+
+            <div class="letras" id="letras"></div>
+
+            <div id="mensagem"></div>
+
+            <button class="reiniciar" onclick="iniciarJogo()">
+                Novo jogo
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+    <script src="script.js"></script>
+</body>
+</html>

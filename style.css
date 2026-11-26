@@ -1,0 +1,441 @@
+
+/* CONFIGURAÇÃO GERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #d2eefb;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    color: #333;
+    margin-top: 20px;
+}
+
+body > p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+
+/* CAIXA PRINCIPAL */
+
+.caixa-principal {
+    background: rgb(220, 253, 225);
+    max-width: 1100px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* VIDAS */
+
+.vidas {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+
+/* DIVISÃO DO JOGO */
+
+.conteudo-jogo {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 40px;
+}
+
+
+/* LADO ESQUERDO */
+
+.lado-esquerdo {
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+}
+
+
+/* LADO DIREITO */
+
+.lado-direito {
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+}
+
+
+/* DESENHO DA FORCA */
+
+.forca {
+    position: relative;
+    width: 330px;
+    height: 280px;
+    margin: 20px auto;
+}
+
+.base {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 200px;
+    height: 6px;
+    background: black;
+}
+
+.poste {
+    position: absolute;
+    bottom: 0;
+    left: 80px;
+    width: 6px;
+    height: 270px;
+    background: black;
+}
+
+.topo {
+    position: absolute;
+    top: 0;
+    left: 80px;
+    width: 180px;
+    height: 6px;
+    background: black;
+}
+
+.diagonal {
+    position: absolute;
+    top: 30px;
+    left: 80px;
+    width: 100px;
+    height: 6px;
+    background: black;
+    transform: rotate(-45deg);
+    transform-origin: left center;
+}
+
+.corda {
+    position: absolute;
+    top: 0;
+    left: 260px;
+    width: 5px;
+    height: 60px;
+    background: black;
+}
+
+
+/* PARTES DO BONEQUINHO */
+
+.parte {
+    position: absolute;
+    background: black;
+    display: none;
+}
+
+.cabeca {
+    top: 53px;
+    left: 227px;
+    width: 58px;
+    height: 58px;
+    border: 6px solid black;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.corpo {
+    top: 111px;
+    left: 255px;
+    width: 6px;
+    height: 65px;
+}
+
+.braco-esquerdo {
+    top: 125px;
+    left: 220px;
+    width: 48px;
+    height: 6px;
+    transform: rotate(-45deg);
+}
+
+.braco-direito {
+    top: 125px;
+    left: 255px;
+    width: 48px;
+    height: 6px;
+    transform: rotate(45deg);
+}
+
+.perna-esquerda {
+    top: 168px;
+    left: 215px;
+    width: 85px;
+    height: 6px;
+    transform: rotate(-45deg);
+}
+
+.perna-direita {
+    top: 168px;
+    left: 255px;
+    width: 85px;
+    height: 6px;
+    transform: rotate(45deg);
+}
+
+
+/* PALAVRA */
+
+.palavra {
+    font-size: 32px;
+    letter-spacing: 10px;
+    margin: 25px 0;
+    font-weight: bold;
+}
+
+
+/* ALFABETO */
+
+.letras {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    max-width: 350px;
+    margin: 25px auto;
+}
+
+.letras button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #2cc880;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.letras button:hover:not(:disabled) {
+    background: #198754;
+    transform: scale(1.05);
+}
+
+.letras button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+
+/* MENSAGEM */
+
+#mensagem {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+
+/* BOTÃO NOVO JOGO */
+
+.reiniciar {
+    padding: 12px 25px;
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.reiniciar:hover {
+    background: #126b40;
+}
+
+
+/* ADAPTAÇÃO PARA CELULAR */
+
+@media (max-width: 750px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .caixa-principal {
+        padding: 20px;
+    }
+
+    .conteudo-jogo {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .lado-esquerdo,
+    .lado-direito {
+        width: 100%;
+    }
+
+}
+
+
+/* AJUSTE PARA MOSTRAR O JOGO INTEIRO NA TELA */
+
+body {
+    padding: 10px 20px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+body > p {
+    font-size: 17px;
+    margin: 8px 0 15px;
+}
+
+/* DIMINUIR A CAIXA */
+
+.caixa-principal {
+    max-width: 1050px;
+    width: 100%;
+    margin: 15px auto;
+    padding: 18px 25px;
+}
+
+/* DIMINUIR ESPAÇAMENTO */
+
+.vidas {
+    font-size: 25px;
+    margin: 5px 0 15px;
+}
+
+.conteudo-jogo {
+    gap: 25px;
+}
+
+/* DIMINUIR A FORCA */
+
+.forca {
+    height: 220px;
+    margin: 10px auto;
+}
+
+.poste {
+    height: 210px;
+}
+
+.base {
+    width: 180px;
+}
+
+.topo {
+    width: 160px;
+}
+
+.corda {
+    left: 240px;
+}
+
+/* AJUSTAR BONEQUINHO */
+
+.cabeca {
+    left: 207px;
+}
+
+.corpo {
+    left: 235px;
+}
+
+.braco-esquerdo {
+    left: 200px;
+}
+
+.braco-direito {
+    left: 235px;
+}
+
+.perna-esquerda {
+    left: 195px;
+}
+
+.perna-direita {
+    left: 235px;
+}
+
+/* PERGUNTA E PALAVRA */
+
+.lado-esquerdo h2,
+.lado-direito h2 {
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.palavra {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+/* DIMINUIR ALFABETO */
+
+.letras {
+    max-width: 320px;
+    gap: 6px;
+    margin: 12px auto;
+}
+
+.letras button {
+    padding: 8px 5px;
+    font-size: 16px;
+}
+
+/* MENSAGEM E BOTÃO */
+
+#mensagem {
+    font-size: 18px;
+    margin: 10px;
+}
+
+.reiniciar {
+    padding: 9px 20px;
+    font-size: 14px;
+}
+
+/* TELAS COM POUCA ALTURA */
+
+@media (max-height: 850px) {
+    .caixa-principal {
+        padding: 50px 20px;
+        margin: 20px auto;
+    }
+
+    .vidas {
+        margin-bottom: 8px;
+    }
+
+    .forca {
+        height: 205px;
+        margin: 5px auto;
+    }
+
+    .poste {
+        height: 195px;
+    }
+
+    .palavra {
+        margin: 8px 0;
+    }
+
+    .letras {
+        gap: 5px;
+        margin: 8px auto;
+    }
+
+    .letras button {
+        padding: 6px 4px;
+    }
+}
+
